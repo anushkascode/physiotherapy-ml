@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
+/* Parabolica is a custom font — self-host .woff2 files in /public/fonts/ for
+   deployment. Locally it resolves from the OS (Figma installs it). */
+@font-face {
+  font-family: 'Parabolica';
+  font-weight: 400;
+  src: local('Parabolica Regular'), local('Parabolica-Regular');
+}
+@font-face {
+  font-family: 'Parabolica';
+  font-weight: 500;
+  src: local('Parabolica Medium'), local('Parabolica-Medium');
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-pink:    #ff00c8;
+  --color-blue:    #2273c2;
+  --color-lime:    #bddc28;
+  --color-ink:     #1e1e1e;
+  --color-muted:   #8c8b9b;
+  --color-subtle:  #9b988b;
+  --color-bg:      #f7f7f7;
+  --color-sidebar: #eaeaec;
+  --color-border:  rgba(141,139,155,0.35);
+  --font-body:     'Parabolica', system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  margin: 0;
+}
+
+textarea, input, button {
+  font-family: var(--font-body);
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.35); }
+}
+.pulse-dot { animation: pulse-ring 1.5s ease-in-out infinite; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
